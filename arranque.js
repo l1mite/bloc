@@ -10,6 +10,7 @@ navigator.storage?.persist?.().catch(()=>{});
 const inst=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 const b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const abre=async k=>{const r=new Uint8Array(await (await fetch('datos.bin')).arrayBuffer()),q=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},q,r.slice(12)))};
+window.BLOC_ABRE=async b=>{const r=new Uint8Array(b),q=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);return crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},q,r.slice(12))};
 const limpia=t=>(t.match(/[\w-]{22}(?![\w-])/)||[''])[0];
 let k=limpia(location.hash)||LS('clave')||'',t=null;
 const intenta=async()=>{if(!k)return;try{t=await abre(k);try{localStorage.setItem('clave',k)}catch{}}catch{t=null}};await intenta();
