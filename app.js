@@ -147,5 +147,6 @@ $('#vista').addEventListener('touchmove',e=>{const r=e.target.closest?.('.riel')
 function ruta(){const h=location.hash.slice(1);if(h.startsWith('p-')&&num[h.slice(2)]){if($('#lector').hidden)abre(h.slice(2));else if($('#hs')&&APUNTES[pos].id!=h.slice(2))mueve(num[h.slice(2)]-1)}else if(TABS.some(t=>t[0]==h)&&h!=vista){vista=h;cua=null;if(!$('#lector').hidden)cierra();pinta(1)}}
 window.blocFoto={hay:()=>!!D.foto?.v,pon:foto,dibuja};// si una página cambió de lugar o se quitó, lo que escribiste ahí pasa a Mis notas
 for(const k in D.e)if(k.startsWith('mio:')&&D.e[k].v&&!num[k.slice(4)]){const id='r'+k.slice(4).replace(/\W/g,'');if(!D.n[id]){D.n[id]={t:'Apunte rescatado\n'+D.e[k].v,u:Date.now()};subir(id)}D.e[k]={v:'',u:Date.now()};local();subir('e')}
+for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault(),{passive:false});
 letra();pinta();if(!window.BLOC)ruta();addEventListener('hashchange',ruta);addEventListener('pagehide',manda);
 }

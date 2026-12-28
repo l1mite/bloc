@@ -75,4 +75,8 @@ mark{background:var(--am);color:inherit;border-radius:3px}
 .hojas{outline:0}code,.cod pre{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}::view-transition-group(tapa){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* se comporta como app: sin zoom por doble toque ni pellizco */
+html,body,*{touch-action:pan-x pan-y}.riel,.riel *{touch-action:none}
+button,nav,.lt,.pie,.cab,.lib,.port,.ctl,.est{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
 .puerta{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:grid;place-items:center;padding:calc(var(--sat) + 24px) 24px calc(var(--sab) + 32px)}.pt{width:100%;max-width:400px;display:grid;gap:16px;text-align:center}.pt img{border-radius:24%;margin:auto;box-shadow:0 16px 34px -14px #0008}.pt p{color:var(--sec);font-size:18px}.pt .pas{text-align:left;margin-top:8px}.pt input[type=text]{height:52px;border:0;border-radius:16px;background:var(--sup);padding:0 16px;font-size:16px;text-align:center;width:100%}.pt .liga{text-align:center}
