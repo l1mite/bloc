@@ -1,7 +1,11 @@
 // Arranque de la app instalable: abre los apuntes cifrados, prepara el modo sin internet y guía la instalación.
 window.BLOC=1;
 (async()=>{const $=s=>document.querySelector(s),LS=k=>{try{return localStorage.getItem(k)}catch{return null}};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// se actualiza sola: busca versión nueva al abrir y al volver, y recarga cuando no estás escribiendo
+if('serviceWorker' in navigator){const sw=navigator.serviceWorker,habia=!!sw.controller;let nueva=false,ya=false;
+const recarga=()=>{const f=document.activeElement;if(nueva&&!ya&&!(f&&/INPUT|TEXTAREA/.test(f.tagName))){ya=true;location.reload()}};
+sw.addEventListener('controllerchange',()=>{if(habia){nueva=true;recarga()}});document.addEventListener('focusout',()=>setTimeout(recarga,400));
+sw.register('sw.js',{updateViaCache:'none'}).then(r=>{const b=()=>r.update().catch(()=>{});b();document.addEventListener('visibilitychange',()=>{if(!document.hidden){b();recarga()}})}).catch(()=>{})}
 navigator.storage?.persist?.().catch(()=>{});
 const inst=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 const b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
