@@ -1,0 +1,2 @@
+// Rescate: si una versión vieja del modo sin internet de Bloc contestó en lugar de Doce, instala el de Doce y recarga.
+(async()=>{try{if(sessionStorage.getItem('docerescate'))return;sessionStorage.setItem('docerescate','1');const r=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}),s=r.active||r.waiting||r.installing;if(s&&s.state!='activated')await new Promise(k=>s.addEventListener('statechange',()=>s.state=='activated'&&k()));location.reload()}catch{location.reload()}})();
